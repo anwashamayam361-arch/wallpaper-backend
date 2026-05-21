@@ -9,10 +9,11 @@ app.use(cors());
 app.use(express.json());
 
 // MongoDB connection
-mongoose.connect('mongodb://anwashamayam361_db_user:LNobKp0LEVmyjjxv@cluster0-shard-00-00.azfq3za.mongodb.net:27017,cluster0-shard-00-01.azfq3za.mongodb.net:27017,cluster0-shard-00-02.azfq3za.mongodb.net:27017/wallpaperdb?ssl=true&replicaSet=atlas-ld6p3n&authSource=admin', {
+mongoose.connect(process.env.MONGO_URI || 'mongodb://anwashamayam361_db_user:LNobKp0LEVmyjjxv@cluster0-shard-00-00.azfq3za.mongodb.net:27017,cluster0-shard-00-01.azfq3za.mongodb.net:27017,cluster0-shard-00-02.azfq3za.mongodb.net:27017/wallpaperdb?ssl=true&replicaSet=atlas-ld6p3n&authSource=admin', {
   serverSelectionTimeoutMS: 30000,
   connectTimeoutMS: 30000,
 })
+
 .then(() => console.log('✅ MongoDB Connected'))
   .catch(err => console.log('❌ DB Error:', err));
 
@@ -66,4 +67,5 @@ app.get('/likes', async (req, res) => {
 });
 
 // Server start on port 3000
-app.listen(3000, () => console.log('🚀 Server running on port 3000'));
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => console.log(`🚀 Server running on port ${PORT}`));
